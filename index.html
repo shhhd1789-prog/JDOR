@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>جذور | موقع تعليمي عن النباتات</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            brand: {
+              50: '#92b071',
+              100: '#92b071',
+              200: '#92b071',
+              300: '#92b071',
+              400: '#92b071',
+              500: '#92b071',
+              600: '#a18b72',
+              700: '#a18b72',
+              800: '#6a5237',
+              900: '#6a5237'
+            },
+            emerald: {
+              50: '#92b071',
+              100: '#92b071',
+              200: '#92b071',
+              300: '#92b071',
+              400: '#92b071',
+              500: '#92b071',
+              600: '#92b071',
+              700: '#a18b72',
+              800: '#6a5237',
+              900: '#6a5237'
+            },
+            teal: {
+              50: '#a18b72',
+              100: '#a18b72',
+              200: '#a18b72',
+              300: '#a18b72',
+              400: '#a18b72',
+              500: '#92b071',
+              600: '#92b071',
+              700: '#6a5237',
+              800: '#6a5237',
+              900: '#6a5237'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(146,176,113,.35)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle floating animation for decorative leaves */
+    @keyframes floaty {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    /* Gentle shimmer on headings (on hover) */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    h1:hover, h2:hover, h3:hover {
+      background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.65), rgba(255,255,255,0.95)) no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 100%;
+      animation: shimmer 1.2s linear infinite;
+      text-shadow: 0 2px 12px rgba(255,255,255,.15);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-gradient-to-br from-[#6a5237] via-[#a18b72] to-[#92b071] min-h-screen relative selection:bg-brand-300 selection:text-emerald-900">
+  <!-- Decorative background shapes -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-emerald-700/30 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-teal-700/30 blur-3xl"></div>
+    <div class="absolute top-32 right-20 opacity-30 animate-[floaty_6s_ease-in-out_infinite]">
+      <!-- Leaf SVG -->
+      <svg width="120" height="120" viewBox="0 0 24 24" class="text-emerald-300" fill="currentColor" aria-hidden="true">
+        <path d="M4 14c0 3 2 6 6 6 7 0 10-7 10-14-7 0-14 3-14 10z"></path>
+      </svg>
+    </div>
+    <div class="absolute bottom-40 left-16 opacity-25 animate-[floaty_7s_ease-in-out_infinite]">
+      <svg width="100" height="100" viewBox="0 0 24 24" class="text-teal-300" fill="currentColor" aria-hidden="true">
+        <path d="M4 14c0 3 2 6 6 6 7 0 10-7 10-14-7 0-14 3-14 10z"></path>
+      </svg>
+    </div>
+    <!-- Dark overlay to deepen background -->
+    <div class="absolute inset-0 bg-black/35"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mt-4 rounded-2xl bg-emerald-800/50 backdrop-blur border border-emerald-600/30 shadow-soft">
+        <div class="flex items-center justify-between px-5 py-4">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <div>
+              <div class="text-white font-extrabold text-xl tracking-wide">جذور</div>
+              <div class="text-emerald-200 text-xs">تعلم ينمو معك</div>
+            </div>
+          </div>
+
+          <!-- Desktop Nav -->
+          <nav class="hidden md:flex items-center gap-1">
+            <a href="#home" data-route="home" class="nav-link px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">الرئيسية</a>
+            <a href="#club" data-route="club" class="nav-link px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">نادي جذور</a>
+            <a href="#mission" data-route="mission" class="nav-link px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">رسالتنا</a>
+            <a href="#glossary" data-route="glossary" class="nav-link px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">مصطلحات</a>
+            <a href="#contact" data-route="contact" class="nav-link px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">تواصل معنا</a>
+          </nav>
+
+          <!-- CTA -->
+          <div class="hidden md:flex items-center gap-3">
+            <button id="joinClubTop" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#a18b72] to-[#6a5237] text-white font-semibold shadow-lg hover:shadow-xl hover:brightness-110 transition">
+              انضم للنادي
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <button id="menuBtn" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-700/60 text-white hover:bg-emerald-600/60 transition" aria-label="القائمة">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-emerald-600/30 px-4 pb-4">
+          <nav class="flex flex-col gap-2 pt-3">
+            <a href="#home" data-route="home" class="nav-link block px-4 py-3 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">الرئيسية</a>
+            <a href="#club" data-route="club" class="nav-link block px-4 py-3 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">نادي جذور</a>
+            <a href="#mission" data-route="mission" class="nav-link block px-4 py-3 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">رسالتنا</a>
+            <a href="#glossary" data-route="glossary" class="nav-link block px-4 py-3 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">مصطلحات</a>
+            <a href="#contact" data-route="contact" class="nav-link block px-4 py-3 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">تواصل معنا</a>
+            <button id="joinClubTopMobile" class="mt-2 w-full px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-emerald-900 font-semibold shadow-lg hover:shadow-xl hover:brightness-110 transition">
+              انضم للنادي
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="relative z-10 pt-32 pb-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Home -->
+      <section id="home" class="view">
+        <!-- Hero -->
+        <div class="rounded-3xl p-8 md:p-12 bg-[#6a5237]/40 border border-[#6a5237]/30 shadow-soft overflow-hidden relative">
+          <div class="max-w-3xl">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">
+              تعلّم عن النباتات بطريقة ممتعة مع
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-teal-300">جذور</span>
+            </h1>
+            <p class="mt-4 text-emerald-100/90 text-lg">
+              دروس قصيرة، مكتبة نباتات، ونشاطات نادي جذور لتبني علاقة متينة مع الطبيعة وتنمّي مهاراتك في العناية بالنباتات.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#lessons" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/90 text-emerald-900 font-semibold shadow hover:shadow-lg hover:brightness-105 transition">
+                استكشف الدروس
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </a>
+              <button data-go="club" class="go-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-emerald-900 font-semibold shadow hover:shadow-lg hover:brightness-110 transition">
+                انضم للنادي
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M12 5v14m-7-7h14"/></svg>
+              </button>
+            </div>
+            <blockquote class="mt-6 rounded-2xl p-5 bg-white/10 border border-white/15 text-emerald-50">
+              <div class="flex items-start gap-3">
+                <div class="text-[#a18b72] text-3xl leading-none">“</div>
+                <div>
+                  <p class="leading-relaxed">قال رسول الله ﷺ "مامن مسلم يغرس غرسا او يزرع زرعا فياكل منه طير او انسان او بهيمه الا كان له به صدقة".</p>
+
+                </div>
+              </div>
+            </blockquote>
+          </div>
+
+          <!-- Decorative plant cluster -->
+          <div class="hidden md:block absolute -bottom-10 left-6">
+            <div class="flex items-end gap-3 opacity-70">
+              <div class="h-24 w-10 bg-emerald-500 rounded-t-full shadow-lg"></div>
+              <div class="h-16 w-8 bg-teal-400 rounded-t-full shadow-lg"></div>
+              <div class="h-32 w-12 bg-emerald-400 rounded-t-full shadow-lg"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="rounded-2xl p-5 bg-emerald-800/40 border border-emerald-600/30 text-center text-emerald-100">
+            <div class="text-2xl font-extrabold text-white">+30</div>
+            <div class="text-sm opacity-90">نصيحة للعناية</div>
+          </div>
+          <div class="rounded-2xl p-5 bg-emerald-800/40 border border-emerald-600/30 text-center text-emerald-100">
+            <div class="text-2xl font-extrabold text-white">+12</div>
+            <div class="text-sm opacity-90">درس مصغّر</div>
+          </div>
+          <div class="rounded-2xl p-5 bg-emerald-800/40 border border-emerald-600/30 text-center text-emerald-100">
+            <div class="text-2xl font-extrabold text-white">+6</div>
+            <div class="text-sm opacity-90">فعاليات شهرية</div>
+          </div>
+          <div class="rounded-2xl p-5 bg-emerald-800/40 border border-emerald-600/30 text-center text-emerald-100">
+            <div class="text-2xl font-extrabold text-white">100%</div>
+            <div class="text-sm opacity-90">محتوى بالعربية</div>
+          </div>
+        </div>
+
+        <!-- Lessons -->
+        <div id="lessons" class="mt-10">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white">دروس قصيرة</h2>
+            <div class="text-emerald-100/90">تعلم خطوة بخطوة مع أهداف واضحة وخطوات عملية</div>
+          </div>
+          <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Lesson Card 1 -->
+            <article class="rounded-2xl bg-emerald-50/90 p-5 shadow hover:shadow-lg transition">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-200 grid place-items-center text-emerald-800">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M12 2a7 7 0 00-7 7v7l7 4 7-4V9a7 7 0 00-7-7z"/></svg>
+                </div>
+                <h3 class="font-bold text-emerald-900">ريّ النباتات دون إفراط</h3>
+              </div>
+              <p class="mt-3 text-emerald-800/90">كيف توازن بين كمية الماء واحتياجات التربة والضوء.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900">المدة: 6 دقائق</span>
+                <span class="px-2.5 py-1 rounded-full bg-teal-200 text-emerald-900">المستوى: مبتدئ</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">مهارات: الري، التصريف</span>
+              </div>
+              <button class="toggle-lesson mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6a5237] text-white font-semibold hover:brightness-110 transition">
+                التفاصيل
+                <svg viewBox="0 0 24 24" class="w-5 h-5 transition-transform" fill="currentColor"><path d="M12 16l-6-6h12z"/></svg>
+              </button>
+              <div class="lesson-content hidden mt-4 p-4 rounded-xl bg-white/90 border border-emerald-200 text-emerald-900">
+                <div class="space-y-3 text-sm">
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">أهداف التعلم</div>
+                    <ul class="list-disc pr-5 text-emerald-800/90">
+                      <li>تمييز علامات العطش والإفراط في الري.</li>
+                      <li>تحديد جدول ري مناسب لنوع التربة.</li>
+                      <li>فهم دور الثقوب والصحن في التصريف.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">المواد المطلوبة</div>
+                    <ul class="list-disc pr-5 text-emerald-800/90">
+                      <li>أصيص بثقوب تصريف وصحن.</li>
+                      <li>عود خشبي لقياس رطوبة السطح.</li>
+                      <li>ماء بدرجة حرارة الغرفة.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">خطوات مختصرة</div>
+                    <ol class="list-decimal pr-5 text-emerald-800/90">
+                      <li>افحص جفاف 2–3 سم من التربة.</li>
+                      <li>اسقِ ببطء حتى خروج قطرات من الأسفل.</li>
+                      <li>أفرغ الصحن بعد 10 دقائق لمنع الركود.</li>
+                    </ol>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">نصائح سريعة</div>
+                    <ul class="list-disc pr-5 text-emerald-800/90">
+                      <li>قلّل الري في الشتاء، وزِده صيفًا.</li>
+                      <li>استخدم ماءً خاليًا من الأملاح إن أمكن.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Lesson Card 2 -->
+            <article class="rounded-2xl bg-emerald-50/90 p-5 shadow hover:shadow-lg transition">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-200 grid place-items-center text-emerald-800">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M12 2l4 7 8 1-6 5 2 8-8-4-8 4 2-8-6-5 8-1z"/></svg>
+                </div>
+                <h3 class="font-bold text-emerald-900">الضوء المناسب لكل نبتة</h3>
+              </div>
+              <p class="mt-3 text-emerald-800/90">اعرف الفرق بين الضوء المباشر وغير المباشر.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900">المدة: 7 دقائق</span>
+                <span class="px-2.5 py-1 rounded-full bg-teal-200 text-emerald-900">المستوى: مبتدئ–متوسط</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">مهارات: قياس الضوء، التوجيه</span>
+              </div>
+              <button class="toggle-lesson mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6a5237] text-white font-semibold hover:brightness-110 transition">
+                التفاصيل
+                <svg viewBox="0 0 24 24" class="w-5 h-5 transition-transform" fill="currentColor"><path d="M12 16l-6-6h12z"/></svg>
+              </button>
+              <div class="lesson-content hidden mt-4 p-4 rounded-xl bg-white/90 border border-emerald-200 text-emerald-900">
+                <div class="space-y-3 text-sm">
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">أهداف التعلم</div>
+                    <ul class="list-disc pr-5 text-emerald-800/90">
+                      <li>تحديد نوع الضوء في منزلك.</li>
+                      <li>مواءمة المكان مع احتياج النبات.</li>
+                      <li>تجنّب الحروق الناتجة عن الشمس المباشرة.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">المواد المطلوبة</div>
+                    <ul class="list-disc pr-5 text-emerald-800/90">
+                      <li>مؤشر بسيط للضوء (اختياري).</li>
+                      <li>ستارة شفافة لنشر الضوء.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">خطوات مختصرة</div>
+                    <ol class="list-decimal pr-5 text-emerald-800/90">
+                      <li>راقب الظلال: حادة = ضوء مباشر، ناعمة = غير مباشر.</li>
+                      <li>قرّب محبّي الضوء من النافذة الشرقية/الجنوبية.</li>
+                      <li>دوّر الأصيص أسبوعيًا لنمو متوازن.</li>
+                    </ol>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">نصائح سريعة</div>
+                    <ul class="list-disc pr-5 text-emerald-800/90">
+                      <li>ازح النباتات عن الزجاج وقت الذروة صيفًا.</li>
+                      <li>استخدم مرايا/أسطح فاتحة لعكس الضوء.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Lesson Card 3 -->
+            <article class="rounded-2xl bg-emerald-50/90 p-5 shadow hover:shadow-lg transition">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-200 grid place-items-center text-emerald-800">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M12 2a10 10 0 00-10 10h4a6 6 0 1112 0h4A10 10 0 0012 2z"/></svg>
+                </div>
+                <h3 class="font-bold text-emerald-900">التربة وخلطات الزراعة</h3>
+              </div>
+              <p class="mt-3 text-emerald-800/90">اختَر خليطًا مناسبًا للتصريف والتهوية.</p>
+              <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900">المدة: 8 دقائق</span>
+                <span class="px-2.5 py-1 rounded-full bg-teal-200 text-emerald-900">المستوى: متوسط</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">مهارات: المزج، التهوية</span>
+              </div>
+              <button class="toggle-lesson mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6a5237] text-white font-semibold hover:brightness-110 transition">
+                التفاصيل
+                <svg viewBox="0 0 24 24" class="w-5 h-5 transition-transform" fill="currentColor"><path d="M12 16l-6-6h12z"/></svg>
+              </button>
+              <div class="lesson-content hidden mt-4 p-4 rounded-xl bg-white/90 border border-emerald-200 text-emerald-900">
+                <div class="space-y-3 text-sm">
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">أهداف التعلم</div>
+                    <ul class="list-disc pr-5 text-emerald-800/90">
+                      <li>معرفة مكوّنات الخلطات الشائعة.</li>
+                      <li>اختيار تربة مناسبة لنوع النبات.</li>
+                      <li>تحسين التصريف ومنع تعفن الجذور.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">المواد المطلوبة</div>
+                    <ul class="list-disc pr-5 text-emerald-800/90">
+                      <li>تربة زراعية أساسية.</li>
+                      <li>بيرلايت/برليت أو رمل خشن.</li>
+                      <li>بيتموس أو ألياف جوز الهند.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">خطوات مختصرة</div>
+                    <ol class="list-decimal pr-5 text-emerald-800/90">
+                      <li>حدّد احتياج نباتك من التصريف.</li>
+                      <li>امزج 2:1:1 (تربة:بيتموس:بيرلايت) كنقطة بداية.</li>
+                      <li>اختبر التهوية: القبضة تتفكك بسهولة؟ ممتاز.</li>
+                    </ol>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-emerald-900 mb-1">نصائح سريعة</div>
+                    <ul class="list-disc pr-5 text-emerald-800/90">
+                      <li>أضف فحمًا نباتيًا قليلًا لتقليل الروائح والعفن.</li>
+                      <li>للعصاريات: زد نسبة البيرلايت/الرمل.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Plant Library -->
+        <div class="mt-12">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white">مكتبة النباتات</h2>
+            <div class="text-emerald-100/90">ابحث وفلتر بحسب النوع</div>
+          </div>
+
+          <div class="mt-4 grid md:grid-cols-3 gap-4 items-end">
+            <div class="md:col-span-2">
+              <label class="block text-emerald-100/90 mb-2" for="plantSearch">ابحث عن نبتة</label>
+              <div class="relative">
+                <input id="plantSearch" type="text" placeholder="اكتب اسم النبتة مثل: ريحان..."
+                  class="w-full rounded-2xl bg-white/90 border border-emerald-200/70 px-4 py-3 focus:outline-none focus:ring-4 focus:ring-emerald-400/30">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-emerald-700" fill="currentColor">
+                  <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm11 3l-6-6"/>
+                </svg>
+              </div>
+            </div>
+            <div class="">
+              <div class="text-emerald-100/90 mb-2">التصنيف</div>
+              <div class="flex flex-wrap gap-2">
+                <button class="chip active px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm">الكل</button>
+                <button class="chip px-3 py-2 rounded-xl bg-emerald-100/80 text-emerald-900 text-sm">داخلية</button>
+                <button class="chip px-3 py-2 rounded-xl bg-emerald-100/80 text-emerald-900 text-sm">خارجية</button>
+                <button class="chip px-3 py-2 rounded-xl bg-emerald-100/80 text-emerald-900 text-sm">أعشاب</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="plantsGrid" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          <div id="emptyState" class="hidden mt-6 rounded-2xl p-6 text-center bg-emerald-800/40 border border-emerald-600/30 text-emerald-100">
+            لا توجد نتائج مطابقة. جرّب كلمة أخرى أو تصنيفًا مختلفًا.
+          </div>
+        </div>
+      </section>
+
+      <!-- Club -->
+      <section id="club" class="view hidden">
+        <div class="rounded-3xl p-8 md:p-10 bg-[#6a5237]/35 border border-[#6a5237]/30 shadow-soft">
+          <div class="flex items-start justify-between gap-6 flex-wrap">
+            <div class="max-w-3xl">
+              <h2 class="text-3xl md:text-4xl font-extrabold text-white">نادي جذور</h2>
+              <p class="mt-3 text-emerald-100/90">
+                مساحة لعشّاق النباتات نتبادل فيها الخبرات، نزرع معًا، ونتعلم عبر لقاءات وورش عمل شهرية.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button id="joinClubMain" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#a18b72] to-[#6a5237] text-white font-bold shadow-lg hover:shadow-xl hover:brightness-110 transition">
+                  سجل الآن
+                </button>
+                <a href="#contact" class="px-5 py-3 rounded-xl bg-white/90 text-emerald-900 font-bold shadow hover:shadow-lg hover:brightness-105 transition">
+                  تواصل للاستفسار
+                </a>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 min-w-[280px]">
+              <div class="rounded-2xl p-5 bg-emerald-50/90">
+                <div class="text-emerald-800 font-bold">ورش شهرية</div>
+                <div class="text-emerald-800/80 text-sm mt-1">تعلم تطبيقي مباشر</div>
+              </div>
+              <div class="rounded-2xl p-5 bg-emerald-50/90">
+                <div class="text-emerald-800 font-bold">مجتمع نشط</div>
+                <div class="text-emerald-800/80 text-sm mt-1">مشاركة تجارب ونصائح</div>
+              </div>
+              <div class="rounded-2xl p-5 bg-emerald-50/90">
+                <div class="text-emerald-800 font-bold">مكتبة موارد</div>
+                <div class="text-emerald-800/80 text-sm mt-1">ملخصات وأدلة</div>
+              </div>
+              <div class="rounded-2xl p-5 bg-emerald-50/90">
+                <div class="text-emerald-800 font-bold">تحديات زراعة</div>
+                <div class="text-emerald-800/80 text-sm mt-1">جوائز رمزية</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Events -->
+        <div class="mt-8">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <h3 class="text-2xl md:text-3xl font-extrabold text-white">فعاليات قادمة</h3>
+            <div class="text-emerald-100/90">انضم وذكّر نفسك</div>
+          </div>
+          <div id="eventsList" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission -->
+      <section id="mission" class="view hidden">
+        <div class="rounded-3xl p-8 md:p-10 bg-[#6a5237]/35 border border-[#6a5237]/30 shadow-soft">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white">رسالتنا</h2>
+          <p class="mt-3 text-emerald-100/90 max-w-3xl">في "جذور" نؤمن أن المعرفة تنمو بالفضول والممارسة. هدفنا تبسيط عالم النباتات لكل الأعمار عبر محتوى عربي موثوق، تجارب عملية، ومجتمع داعم.</p>
+          <div class="mt-6 grid sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl p-5 bg-emerald-50/95">
+              <div class="font-bold text-emerald-900">تعليم ممتع</div>
+              <div class="text-sm text-emerald-800/90 mt-1">دروس قصيرة وأنشطة تفاعلية.</div>
+            </div>
+            <div class="rounded-2xl p-5 bg-emerald-50/95">
+              <div class="font-bold text-emerald-900">مجتمع حي</div>
+              <div class="text-sm text-emerald-800/90 mt-1">نادي جذور وورش شهرية.</div>
+            </div>
+            <div class="rounded-2xl p-5 bg-emerald-50/95">
+              <div class="font-bold text-emerald-900">مصادر موثوقة</div>
+              <div class="text-sm text-emerald-800/90 mt-1">مكتبة نباتات ومصطلحات مبسطة.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-3xl p-8 md:p-10 bg-emerald-50/95 border border-emerald-200/70">
+          <h3 class="text-2xl md:text-3xl font-extrabold text-emerald-900">لماذا جذور؟</h3>
+          <ul class="mt-4 grid sm:grid-cols-2 gap-4 text-emerald-800/90">
+            <li class="rounded-2xl p-5 bg-white border border-emerald-200">مصمم بالعربية أولًا وبأسلوب بصري واضح.</li>
+            <li class="rounded-2xl p-5 bg-white border border-emerald-200">نماذج عملية ونصائح مجرّبة للعناية بالنباتات.</li>
+            <li class="rounded-2xl p-5 bg-white border border-emerald-200">مجتمع يشارك الخبرات ويشجع الاستمرارية.</li>
+            <li class="rounded-2xl p-5 bg-white border border-emerald-200">محتوى خفيف يناسب الجوال وسهل الوصول.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Glossary -->
+      <section id="glossary" class="view hidden">
+        <div class="rounded-3xl p-8 md:p-10 bg-[#6a5237]/35 border border-[#6a5237]/30 shadow-soft">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white">مكتبة المصطلحات</h2>
+            <div class="text-emerald-100/90">ابحث عن معنى سريع</div>
+          </div>
+          <div class="mt-4 grid md:grid-cols-3 gap-4 items-end">
+            <div class="md:col-span-2">
+              <label class="block text-emerald-100/90 mb-2" for="termSearch">ابحث عن مصطلح</label>
+              <input id="termSearch" type="text" placeholder="مثل: تصريف، تحمّل الجفاف..." class="w-full rounded-2xl bg-white/90 border border-emerald-200/70 px-4 py-3 focus:outline-none focus:ring-4 focus:ring-emerald-400/30" />
+            </div>
+            <div>
+              <button id="resetGlossary" class="w-full px-4 py-3 rounded-xl bg-white/90 text-emerald-900 font-semibold shadow hover:shadow-lg hover:brightness-105 transition">إعادة تعيين</button>
+            </div>
+          </div>
+          <div id="termsList" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          <div id="noTerms" class="hidden mt-6 rounded-2xl p-6 text-center bg-emerald-800/40 border border-emerald-600/30 text-emerald-100">لا توجد نتائج مطابقة.</div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="view hidden">
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 rounded-3xl p-6 md:p-8 bg-emerald-50/95 border border-emerald-200/70 shadow">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-900">تواصل معنا</h2>
+            <p class="mt-2 text-emerald-800/90">راسلنا في أي وقت، نحب سماع أفكارك واقتراحاتك.</p>
+
+            <form id="contactForm" class="mt-6 grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-emerald-900 mb-2" for="name">الاسم</label>
+                <input id="name" name="name" required class="w-full rounded-xl bg-white border border-emerald-200 px-4 py-3 focus:outline-none focus:ring-4 focus:ring-emerald-400/30" placeholder="اسمك الكامل">
+              </div>
+              <div>
+                <label class="block text-emerald-900 mb-2" for="email">البريد الإلكتروني</label>
+                <input id="email" name="email" type="email" required class="w-full rounded-xl bg-white border border-emerald-200 px-4 py-3 focus:outline-none focus:ring-4 focus:ring-emerald-400/30" placeholder="you@example.com">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-emerald-900 mb-2" for="message">رسالتك</label>
+                <textarea id="message" name="message" rows="5" required class="w-full rounded-xl bg-white border border-emerald-200 px-4 py-3 focus:outline-none focus:ring-4 focus:ring-emerald-400/30" placeholder="أخبرنا بما يدور في بالك..."></textarea>
+              </div>
+              <div class="sm:col-span-2 flex items-center justify-between gap-3 flex-wrap">
+                <div class="flex items-center gap-2 text-emerald-700">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M2 12l5 5L22 4"/></svg>
+                  <span class="text-sm">نرد عادة خلال 24 ساعة</span>
+                </div>
+                <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-900 font-bold shadow-lg hover:shadow-xl hover:brightness-110 transition">
+                  إرسال الرسالة
+                </button>
+              </div>
+            </form>
+            <div id="contactSuccess" class="hidden mt-4 rounded-xl bg-emerald-100 text-emerald-900 px-4 py-3 border border-emerald-300">
+              تم استلام رسالتك! سنعود إليك قريبًا.
+            </div>
+          </div>
+
+          <aside class="rounded-3xl p-6 md:p-8 bg-emerald-800/40 border border-emerald-600/30 text-emerald-100">
+            <h3 class="text-xl font-bold text-white">معلومات سريعة</h3>
+            <ul class="mt-4 space-y-3">
+              <li class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-700 grid place-items-center">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6 text-emerald-200" fill="currentColor"><path d="M21 8V7l-3 2-2-1-5 3-4-2-4 2v1l4-2 4 2 5-3 2 1 3-2z"/><path d="M21 10v6l-3 2-2-1-5 3-4-2-4 2V12l4-2 4 2 5-3 2 1 3-2z"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">البريد</div>
+                  <div class="text-emerald-100/90 text-sm break-all">alkwyn25@gmail.com</div>
+                  <button id="copyEmail" class="mt-2 text-emerald-200 hover:text-white underline decoration-emerald-300/60 decoration-2 underline-offset-4">نسخ البريد</button>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-700 grid place-items-center">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6 text-emerald-200" fill="currentColor"><path d="M12 2a10 10 0 00-3 19.5c.5.1.7-.2.7-.5v-2c-2.9.6-3.5-1.4-3.5-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 .1 2 .8 2 .8.1-.8.4-1.3.7-1.6-2.3-.3-4.7-1.2-4.7-5.3 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.5.1-3 0 0 .9-.3 3 1.1a10.4 10.4 0 015.4 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.1-2.4 5-4.7 5.3.4.3.8 1 .8 2v3c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">حساباتنا</div>
+                  <div class="mt-1 flex flex-wrap gap-2">
+                    <a href="https://instagram.com/jd____ui" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-emerald-700/60 hover:bg-emerald-600/60 transition text-sm">@jd____ui</a>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Join Club Modal -->
+  <div id="joinModal" class="hidden fixed inset-0 z-50">
+    <div class="absolute inset-0 bg-emerald-950/70"></div>
+    <div class="relative mx-auto max-w-xl mt-24 px-4">
+      <div class="rounded-3xl bg-emerald-50 shadow-2xl border border-emerald-200 overflow-hidden">
+        <div class="p-6 md:p-8">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-2xl font-extrabold text-emerald-900">الانضمام إلى نادي جذور</h3>
+              <p id="selectedEvent" class="mt-1 text-emerald-800/80 text-sm hidden"></p>
+            </div>
+            <button id="closeModal" class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition" aria-label="إغلاق">
+              ✕
+            </button>
+          </div>
+
+          <form id="joinForm" class="mt-5 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-emerald-900 mb-2" for="fullName">الاسم الكامل</label>
+                <input id="fullName" required class="w-full rounded-xl bg-white border border-emerald-200 px-4 py-3 focus:outline-none focus:ring-4 focus:ring-emerald-400/30" placeholder="مثال: سارة خالد">
+              </div>
+              <div>
+                <label class="block text-emerald-900 mb-2" for="joinEmail">البريد الإلكتروني</label>
+                <input id="joinEmail" type="email" required class="w-full rounded-xl bg-white border border-emerald-200 px-4 py-3 focus:outline-none focus:ring-4 focus:ring-emerald-400/30" placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div>
+              <div class="text-emerald-900 mb-2">اهتماماتك</div>
+              <div class="flex flex-wrap gap-2">
+                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-emerald-200">
+                  <input type="checkbox" value="نباتات داخلية" class="accent-emerald-600">
+                  <span>نباتات داخلية</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-emerald-200">
+                  <input type="checkbox" value="حدائق خارجية" class="accent-emerald-600">
+                  <span>حدائق خارجية</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-emerald-200">
+                  <input type="checkbox" value="أعشاب مطبخ" class="accent-emerald-600">
+                  <span>أعشاب مطبخ</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-2">
+              <div class="text-sm text-emerald-700">طلباتك تُرسل كمحاكاة داخلية للعرض.</div>
+              <button type="submit" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-900 font-bold shadow-lg hover:shadow-xl hover:brightness-110 transition">
+                تأكيد الانضمام
+              </button>
+            </div>
+          </form>
+
+          <div id="joinSuccess" class="hidden mt-4 rounded-xl bg-emerald-100 text-emerald-900 px-4 py-3 border border-emerald-300">
+            تم طلب انضمامك بنجاح! سنرسل لك التفاصيل عبر البريد.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden">
+    <div class="rounded-xl bg-emerald-900 text-emerald-100 px-4 py-3 shadow-xl border border-emerald-700">
+      <span id="toastMsg">تم النسخ!</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10">
+      <div class="mt-10 rounded-3xl bg-[#6a5237]/35 border border-[#6a5237]/30 p-6 md:p-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="text-white font-extrabold text-xl">جذور</div>
+            <div class="text-emerald-100/90 text-sm mt-1">تعلم ينمو معك</div>
+          </div>
+          <nav class="flex flex-wrap gap-3">
+            <a href="#home" class="px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">الرئيسية</a>
+            <a href="#club" class="px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">نادي جذور</a>
+            <a href="#mission" class="px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">رسالتنا</a>
+            <a href="#glossary" class="px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">مصطلحات</a>
+            <a href="#contact" class="px-4 py-2 rounded-xl text-emerald-100 hover:text-white hover:bg-emerald-600/30 transition">تواصل معنا</a>
+          </nav>
+          <div class="text-emerald-100/80 text-sm">
+            © <span id="year"></span> جذور. جميع الحقوق محفوظة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script>
+    // Helpers
+    const $ = (s, root = document) => root.querySelector(s);
+    const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+
+    // Router
+    const views = {
+      home: $('#home'),
+      club: $('#club'),
+      mission: $('#mission'),
+      glossary: $('#glossary'),
+      contact: $('#contact')
+    };
+
+    function setActive(route) {
+      Object.entries(views).forEach(([key, el]) => {
+        if (el) el.classList.toggle('hidden', key !== route);
+      });
+      $$('.nav-link').forEach(a => {
+        const isActive = (a.getAttribute('data-route') || '') === route;
+        a.classList.toggle('bg-emerald-600/40', isActive);
+        a.classList.toggle('text-white', isActive);
+        a.classList.toggle('border', isActive);
+        if (isActive) {
+          a.classList.add('border-emerald-400/30','shadow');
+        } else {
+          a.classList.remove('border-emerald-400/30','shadow');
+        }
+      });
+      if (route === 'home') {
+        // Optional: focus on hero
+      }
+    }
+
+    function navigate(route) {
+      window.location.hash = route;
+      setActive(route);
+      closeMobileMenu();
+    }
+
+    function initRouter() {
+      let route = (window.location.hash || '#home').replace('#', '');
+      if (!views[route]) route = 'home';
+      setActive(route);
+      window.addEventListener('hashchange', () => {
+        const r = (window.location.hash || '#home').replace('#', '');
+        setActive(views[r] ? r : 'home');
+      });
+      // Nav links click behavior (ensure smooth and menu close)
+      $$('.nav-link').forEach(link => {
+        link.addEventListener('click', () => closeMobileMenu());
+      });
+      // CTA go buttons
+      $$('.go-btn').forEach(btn => {
+        btn.addEventListener('click', () => navigate('club'));
+      });
+      $('#joinClubTop')?.addEventListener('click', () => openJoinModal());
+      $('#joinClubTopMobile')?.addEventListener('click', () => {
+        closeMobileMenu();
+        openJoinModal();
+      });
+      $('#joinClubMain')?.addEventListener('click', () => openJoinModal());
+    }
+
+    // Mobile menu
+    const menuBtn = $('#menuBtn');
+    const mobileMenu = $('#mobileMenu');
+    function closeMobileMenu() {
+      if (!mobileMenu) return;
+      mobileMenu.classList.add('hidden');
+    }
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Lessons toggles
+    $$('.toggle-lesson').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('article');
+        const content = $('.lesson-content', card);
+        content.classList.toggle('hidden');
+        btn.querySelector('svg')?.classList.toggle('rotate-180');
+      });
+    });
+
+    // Plant Library
+    const plants = [
+      // أعشاب
+      { id: 1, name: 'ريحان', latin: 'Ocimum basilicum', category: 'أعشاب', light: 'شمس جزئية', difficulty: 'سهل', watering: 'عند جفاف 2–3 سم من السطح', soil: 'تربة خفيفة جيدة التصريف', temperature: '18–26°C', fertilizer: 'خفيف كل 2–4 أسابيع', humidity: 'متوسطة', petSafe: true, notes: 'قصّ القمم لتحفيز التفريع ومنع الإزهار المبكر.' },
+      { id: 2, name: 'نعناع', latin: 'Mentha spicata', category: 'أعشاب', light: 'ضوء متوسط', difficulty: 'سهل', watering: 'رطوبة ثابتة بدون إغراق', soil: 'تربة غنية جيدة التصريف', temperature: '16–24°C', fertilizer: 'خفيف كل 4 أسابيع', humidity: 'متوسطة', petSafe: true, notes: 'يفضّل القص المتكرر لإبقاء النكهة قوية.' },
+      { id: 21, name: 'إكليل الجبل', latin: 'Rosmarinus officinalis', category: 'أعشاب', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'معتدل مع تصريف جيد', soil: 'تربة رملية مصرفة', temperature: '15–30°C', fertilizer: 'خفيف ربيعًا وصيفًا', humidity: 'منخفضة–متوسطة', petSafe: true, notes: 'قصّ القمم لتعزيز التفرعات والنكهة.' },
+      { id: 22, name: 'زعتر', latin: 'Thymus vulgaris', category: 'أعشاب', light: 'شمس مباشرة', difficulty: 'سهل', watering: 'قليل؛ دع التربة تجف', soil: 'تربة فقيرة مصرفة', temperature: '12–28°C', fertilizer: 'خفيف متباعد', humidity: 'منخفضة', petSafe: true, notes: 'نبتة متحملة للجفاف ومناسبة للأحواض.' },
+
+      // داخلية
+      { id: 3, name: 'زنبق السلام', latin: 'Spathiphyllum wallisii', category: 'داخلية', light: 'غير مباشر', difficulty: 'سهل', watering: 'أروِ عند هبوط الأوراق قليلًا', soil: 'تربة داخلية مع بيرلايت', temperature: '18–27°C', fertilizer: 'شهريًا ربيعًا وصيفًا', humidity: 'مرتفعة', petSafe: false, notes: 'قد تكون سامة للحيوانات، أبقِها بعيدًا عن حيواناتك.' },
+      { id: 4, name: 'زاميوكولكاس (الزاميا)', latin: 'Zamioculcas zamiifolia', category: 'داخلية', light: 'ضعيف إلى متوسط', difficulty: 'سهل', watering: 'اترك التربة تجف معظمها', soil: 'خليط تصريف قوي', temperature: '18–30°C', fertilizer: 'خفيف كل 6–8 أسابيع', humidity: 'منخفضة–متوسطة', petSafe: false, notes: 'يتحمّل الإهمال ويكره الإفراط في الري.' },
+      { id: 5, name: 'ألوفيرا', latin: 'Aloe vera', category: 'داخلية', light: 'ضوء ساطع', difficulty: 'سهل', watering: 'قليل؛ بعد جفاف التربة تمامًا', soil: 'تربة عصاريات جيدة التصريف', temperature: '18–27°C', fertilizer: 'خفيف ربيعي', humidity: 'منخفضة', petSafe: false, notes: 'أزل الفروع التالفة بسكين معقّم؛ ابعده عن الحيوانات.' },
+      { id: 6, name: 'نخيل الأريكا', latin: 'Dypsis lutescens', category: 'داخلية', light: 'غير مباشر ساطع', difficulty: 'متوسط', watering: 'رطوبة خفيفة منتظمة', soil: 'تربة نخيل جيدة التصريف', temperature: '18–26°C', fertilizer: 'كل 4 أسابيع بفصل النمو', humidity: 'متوسطة–مرتفعة', petSafe: true, notes: 'امسح الغبار عن السعف لتحسين التمثيل الضوئي.' },
+      { id: 13, name: 'مونستيرا', latin: 'Monstera deliciosa', category: 'داخلية', light: 'غير مباشر ساطع', difficulty: 'متوسط', watering: 'رطوبة خفيفة منتظمة', soil: 'تربة غنية مع بيرلايت', temperature: '18–27°C', fertilizer: 'كل 4 أسابيع', humidity: 'مرتفعة', petSafe: false, notes: 'وفّر دعامة وتسلق؛ امسح الأوراق الكبيرة من الغبار.' },
+      { id: 14, name: 'بوتس (نبات المال)', latin: 'Epipremnum aureum', category: 'داخلية', light: 'غير مباشر متوسط', difficulty: 'سهل', watering: 'اترك السطح يجف بين الريات', soil: 'تربة خفيفة مصرفة', temperature: '18–30°C', fertilizer: 'خفيف كل 6 أسابيع', humidity: 'منخفضة–متوسطة', petSafe: false, notes: 'يتحمّل الإهمال وسهل الإكثار بالعقل.' },
+      { id: 15, name: 'سانسيفيريا (جلد النمر)', latin: 'Dracaena trifasciata', category: 'داخلية', light: 'ضعيف إلى ساطع غير مباشر', difficulty: 'سهل', watering: 'قليل؛ بعد جفاف التربة', soil: 'تربة مصرفة جدًا', temperature: '15–30°C', fertilizer: 'خفيف متباعد', humidity: 'منخفضة', petSafe: false, notes: 'مثالية للمكاتب وقليلة المتطلبات.' },
+      { id: 16, name: 'كالاثيا', latin: 'Calathea orbifolia', category: 'داخلية', light: 'غير مباشر متوسط', difficulty: 'متوسط', watering: 'رطوبة معتدلة ثابتة', soil: 'تربة داخلية مع بيرلايت', temperature: '18–26°C', fertilizer: 'خفيف ربيعًا وصيفًا', humidity: 'مرتفعة', petSafe: true, notes: 'تحب الرطوبة العالية وتكره الماء العسر.' },
+      { id: 17, name: 'بيبروميا', latin: 'Peperomia obtusifolia', category: 'داخلية', light: 'غير مباشر متوسط', difficulty: 'سهل', watering: 'قليل إلى متوسط', soil: 'تربة خفيفة مصرفة', temperature: '18–27°C', fertilizer: 'خفيف شهريًا', humidity: 'متوسطة', petSafe: true, notes: 'أوراق لامعة جميلة وسهلة العناية.' },
+      { id: 18, name: 'سرخس بوسطن', latin: 'Nephrolepis exaltata', category: 'داخلية', light: 'غير مباشر', difficulty: 'متوسط', watering: 'رطوبة مرتفعة وتربة رطبة قليلًا', soil: 'تربة غنية جيدة التهوية', temperature: '16–24°C', fertilizer: 'خفيف كل 4 أسابيع', humidity: 'مرتفعة', petSafe: true, notes: 'رذاذ خفيف يزيد الحيوية ويمنع جفاف السعف.' },
+      { id: 19, name: 'صبار عيد الميلاد', latin: 'Schlumbergera × buckleyi', category: 'داخلية', light: 'غير مباشر ساطع', difficulty: 'متوسط', watering: 'معتدل؛ دع السطح يجف', soil: 'خليط عصاريات مصرفة', temperature: '16–24°C', fertilizer: 'خفيف ربيعًا وصيفًا', humidity: 'متوسطة', petSafe: true, notes: 'يزهر شتاءً مع فرق حرارة نهار/ليل بسيط.' },
+      { id: 20, name: 'هويا', latin: 'Hoya carnosa', category: 'داخلية', light: 'غير مباشر ساطع', difficulty: 'متوسط', watering: 'قليل إلى متوسط', soil: 'خليط مصارف مع لحاء', temperature: '18–28°C', fertilizer: 'خفيف بفصل النمو', humidity: 'متوسطة', petSafe: true, notes: 'كرمة دائمة الخضرة؛ تحب الأواني الضيقة قليلًا.' },
+
+      // خارجية
+      { id: 7, name: 'الياسمين العربي', latin: 'Jasminum sambac', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'منتظم مع تصريف جيّد', soil: 'تربة خصبة جيدة التصريف', temperature: '18–30°C', fertilizer: 'كل 3–4 أسابيع', humidity: 'متوسطة', petSafe: true, notes: 'تشذيب خفيف بعد الإزهار يحفّز تفرعات جديدة.' },
+      { id: 8, name: 'نخيل', latin: 'Phoenix dactylifera', category: 'خارجية', light: 'شمس جزئية', difficulty: 'متوسط', watering: 'متوسط؛ زيّده صيفًا', soil: 'تربة رملية جيدة التصريف', temperature: '15–35°C', fertilizer: 'ربيع وصيف', humidity: 'منخفضة–متوسطة', petSafe: true, notes: 'احذر ركود الماء حول الجذور.' },
+      { id: 9, name: 'لانتانا', latin: 'Lantana camara', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'سهل', watering: 'تحمّل للجفاف؛ اسقِ عند الجفاف', soil: 'متوسطة التصريف', temperature: '18–32°C', fertilizer: 'خفيف صيفًا', humidity: 'منخفضة–متوسطة', petSafe: false, notes: 'جذب قوي للفراشات والنحل، لكن قد تكون سامة.' },
+      { id: 10, name: 'لافندر', latin: 'Lavandula angustifolia', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'قليل؛ يكره التشبّع', soil: 'تربة قلوية مصرفة', temperature: '10–25°C', fertilizer: 'نادراً', humidity: 'منخفضة', petSafe: true, notes: 'قصّ الأزهار الذابلة لتمديد موسم الإزهار.' },
+      { id: 12, name: 'جهنمية', latin: 'Bougainvillea glabra', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'قليل؛ ازدد أثناء الإزهار', soil: 'تربة مصرفة', temperature: '18–35°C', fertilizer: 'منتظم ربيعًا وصيفًا', humidity: 'منخفضة–متوسطة', petSafe: false, notes: 'تزهر أفضل عندما تضيق الجذور قليلًا وتتوفر الشمس.' },
+      { id: 23, name: 'ورد دمشقي', latin: 'Rosa damascena', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'منتظم مع تصريف', soil: 'تربة خصبة غنية', temperature: '12–28°C', fertilizer: 'منتظم ربيعًا وصيفًا', humidity: 'متوسطة', petSafe: true, notes: 'إزالة الأزهار الذابلة تشجع على تفتح جديد.' },
+      { id: 24, name: 'إبرة الراعي', latin: 'Pelargonium hortorum', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'سهل', watering: 'معتدل؛ تجنّب الإغراق', soil: 'تربة مصرفة', temperature: '15–28°C', fertilizer: 'خفيف كل 4 أسابيع', humidity: 'منخفضة–متوسطة', petSafe: false, notes: 'إزهار وفير في الربيع والصيف مع شمس كافية.' },
+      { id: 25, name: 'دوّار الشمس', latin: 'Helianthus annuus', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'سهل', watering: 'معتدل منتظم', soil: 'تربة خصبة مصرفة', temperature: '18–32°C', fertilizer: 'منتظم أثناء النمو', humidity: 'منخفضة–متوسطة', petSafe: true, notes: 'يتجه مع الشمس؛ يحتاج عمق تربة جيد.' },
+      { id: 26, name: 'قطيفة (ماريجولد)', latin: 'Tagetes erecta', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'سهل', watering: 'معتدل مع تصريف', soil: 'تربة متوسطة الخصوبة', temperature: '18–30°C', fertilizer: 'خفيف صيفًا', humidity: 'منخفضة–متوسطة', petSafe: false, notes: 'تزهر بغزارة وتناسب حدود الحدائق.' },
+
+      // داخلية إضافية
+      { id: 11, name: 'فيتونيا', latin: 'Fittonia albivenis', category: 'داخلية', light: 'غير مباشر', difficulty: 'متوسط', watering: 'رطوبة عالية دون إغراق', soil: 'تربة خفيفة مع بيرلايت', temperature: '18–24°C', fertilizer: 'خفيف كل 4 أسابيع', humidity: 'مرتفعة', petSafe: true, notes: 'تحب الرطوبة؛ مناسبة للأحواض الزجاجية (تيراريوم).' },
+
+      // إضافات جديدة (أكثر من 15 نوع)
+      { id: 27, name: 'نبات العنكبوت', latin: 'Chlorophytum comosum', category: 'داخلية', light: 'غير مباشر ساطع', difficulty: 'سهل', watering: 'معتدل؛ دع السطح يجف', soil: 'تربة خفيفة مصرفة', temperature: '16–26°C', fertilizer: 'خفيف كل 6 أسابيع', humidity: 'متوسطة', petSafe: true, notes: 'ينتج فسائل يمكن إعادة زراعتها بسهولة.' },
+      { id: 28, name: 'فيلودندرون قلب', latin: 'Philodendron hederaceum', category: 'داخلية', light: 'غير مباشر متوسط', difficulty: 'متوسط', watering: 'رطوبة خفيفة', soil: 'تربة داخلية جيدة التصريف', temperature: '18–28°C', fertilizer: 'خفيف شهريًا', humidity: 'متوسطة', petSafe: false, notes: 'كرمة سريعة النمو وتحب التعريش.' },
+      { id: 29, name: 'دراسينا مارغيناتا', latin: 'Dracaena marginata', category: 'داخلية', light: 'غير مباشر متوسط', difficulty: 'متوسط', watering: 'قليل إلى متوسط', soil: 'تربة مصرفة', temperature: '18–27°C', fertilizer: 'خفيف ربيعًا وصيفًا', humidity: 'متوسطة', petSafe: false, notes: 'سيقان نحيلة وأوراق حمراء الحواف.' },
+      { id: 30, name: 'أجلونيما', latin: 'Aglaonema commutatum', category: 'داخلية', light: 'ضعيف إلى متوسط', difficulty: 'سهل', watering: 'معتدل دون إغراق', soil: 'تربة داخلية مصرفة', temperature: '18–26°C', fertilizer: 'خفيف كل 6 أسابيع', humidity: 'متوسطة', petSafe: false, notes: 'تتحمل الإضاءة الضعيفة نسبيًا.' },
+      { id: 31, name: 'فيكس بنجامينا', latin: 'Ficus benjamina', category: 'داخلية', light: 'غير مباشر ساطع', difficulty: 'متوسط', watering: 'معتدل منتظم', soil: 'تربة غنية مصرفة', temperature: '18–28°C', fertilizer: 'منتظم ربيعًا وصيفًا', humidity: 'متوسطة', petSafe: false, notes: 'تكره النقل المتكرر والتيارات الهوائية.' },
+      { id: 32, name: 'مارانتا (نبات الصلاة)', latin: 'Maranta leuconeura', category: 'داخلية', light: 'غير مباشر متوسط', difficulty: 'متوسط', watering: 'رطوبة ثابتة دون إغراق', soil: 'تربة خفيفة مع بيرلايت', temperature: '18–26°C', fertilizer: 'خفيف كل 4 أسابيع', humidity: 'مرتفعة', petSafe: true, notes: 'تطوي أوراقها ليلًا كأنها تصلي.' },
+      { id: 33, name: 'سكيندابسوس ساتين', latin: 'Scindapsus pictus', category: 'داخلية', light: 'غير مباشر متوسط', difficulty: 'سهل', watering: 'اترك السطح يجف', soil: 'تربة خفيفة مصرفة', temperature: '18–28°C', fertilizer: 'خفيف كل 6 أسابيع', humidity: 'متوسطة', petSafe: false, notes: 'أوراق مرقشة فضية لامعة.' },
+      { id: 34, name: 'إشفيريا', latin: 'Echeveria elegans', category: 'داخلية', light: 'ضوء ساطع', difficulty: 'سهل', watering: 'قليل؛ بعد الجفاف التام', soil: 'خليط عصاريات مصرفة', temperature: '18–28°C', fertilizer: 'نادرًا', humidity: 'منخفضة', petSafe: true, notes: 'وريدات أنيقة تناسب النوافذ المشمسة.' },
+      { id: 35, name: 'كراسولا (شجرة اليشم)', latin: 'Crassula ovata', category: 'داخلية', light: 'ضوء ساطع', difficulty: 'سهل', watering: 'قليل؛ دع التربة تجف', soil: 'تربة عصاريات', temperature: '16–28°C', fertilizer: 'خفيف ربيعًا', humidity: 'منخفضة', petSafe: false, notes: 'قد تزهر شتاءً في ظروف مناسبة.' },
+      { id: 36, name: 'صبار كروي', latin: 'Echinocactus grusonii', category: 'داخلية', light: 'شمس مباشرة', difficulty: 'سهل', watering: 'قليل جدًا', soil: 'تربة رملية مصرفة', temperature: '18–32°C', fertilizer: 'نادرًا', humidity: 'منخفضة', petSafe: false, notes: 'أشواك حادة؛ ضع بعيدًا عن متناول الأطفال.' },
+      { id: 37, name: 'زيتون', latin: 'Olea europaea', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'معتدل مع تصريف', soil: 'تربة رملية طميية', temperature: '5–32°C', fertilizer: 'خفيف ربيعًا', humidity: 'منخفضة–متوسطة', petSafe: true, notes: 'يتحمل الجفاف بعد التجذّر الجيد.' },
+      { id: 38, name: 'ليمون', latin: 'Citrus limon', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'منتظم دون إغراق', soil: 'تربة خصبة مصرفة', temperature: '12–30°C', fertilizer: 'منتظم موسم النمو', humidity: 'متوسطة', petSafe: true, notes: 'إزهار عطر وثمار موسمية.' },
+      { id: 39, name: 'رمان', latin: 'Punica granatum', category: 'خارجية', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'معتدل', soil: 'تربة طميية مصرفة', temperature: '5–35°C', fertilizer: 'موسميًا', humidity: 'منخفضة–متوسطة', petSafe: true, notes: 'يتحمل الحرارة والجفاف نسبيًا.' },
+      { id: 40, name: 'ريحان مقدس', latin: 'Ocimum tenuiflorum', category: 'أعشاب', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'معتدل مع تصريف', soil: 'تربة خفيفة خصبة', temperature: '18–30°C', fertilizer: 'خفيف صيفًا', humidity: 'متوسطة', petSafe: true, notes: 'نكهة قوية ويجذب الملقحات.' },
+      { id: 41, name: 'بابونج', latin: 'Matricaria chamomilla', category: 'أعشاب', light: 'شمس مباشرة', difficulty: 'سهل', watering: 'معتدل', soil: 'تربة متوسطة الخصوبة', temperature: '10–28°C', fertilizer: 'خفيف', humidity: 'منخفضة–متوسطة', petSafe: true, notes: 'أزهار عطرية صالحة للنقوع.' },
+      { id: 42, name: 'بقدونس', latin: 'Petroselinum crispum', category: 'أعشاب', light: 'شمس جزئية', difficulty: 'سهل', watering: 'معتدل منتظم', soil: 'تربة خصبة مصرفة', temperature: '10–26°C', fertilizer: 'خفيف منتظم', humidity: 'متوسطة', petSafe: true, notes: 'حصاد الأوراق الخارجية يعزز النمو.' },
+      { id: 43, name: 'كزبرة', latin: 'Coriandrum sativum', category: 'أعشاب', light: 'شمس مباشرة', difficulty: 'سهل', watering: 'معتدل', soil: 'تربة خفيفة خصبة', temperature: '12–26°C', fertilizer: 'خفيف', humidity: 'منخفضة–متوسطة', petSafe: true, notes: 'يفضل الأجواء المعتدلة ويزهّر سريعًا بالصيف الحار.' },
+      { id: 44, name: 'شبت', latin: 'Anethum graveolens', category: 'أعشاب', light: 'شمس مباشرة', difficulty: 'سهل', watering: 'معتدل', soil: 'تربة خفيفة مصرفة', temperature: '12–24°C', fertilizer: 'خفيف', humidity: 'منخفضة–متوسطة', petSafe: true, notes: 'يدعم تلقيح الحديقة بجذب الحشرات النافعة.' },
+      { id: 45, name: 'زعفران', latin: 'Crocus sativus', category: 'أعشاب', light: 'شمس مباشرة', difficulty: 'متوسط', watering: 'خفيف؛ تجنب الإغراق', soil: 'تربة رملية طميية', temperature: '5–25°C', fertilizer: 'خفيف خريفي', humidity: 'منخفضة', petSafe: true, notes: 'يُزرع كبصلات ويزهر في الخريف.' },
+      { id: 46, name: 'هدرانجيا', latin: 'Hydrangea macrophylla', category: 'خارجية', light: 'شمس جزئية', difficulty: 'متوسط', watering: 'منتظم مع رطوبة تربة', soil: 'تربة غنية رطبة', temperature: '8–28°C', fertilizer: 'منتظم ربيعًا', humidity: 'متوسطة–مرتفعة', petSafe: false, notes: 'لون الأزهار يتأثر بحموضة التربة.' },
+      { id: 47, name: 'جاردينيا', latin: 'Gardenia jasminoides', category: 'خارجية', light: 'شمس جزئية', difficulty: 'متوسط', watering: 'رطوبة ثابتة', soil: 'تربة حمضية مصرفة', temperature: '16–28°C', fertilizer: 'حمضي مخصص', humidity: 'مرتفعة', petSafe: false, notes: 'أزهار عطرية وتحب الهواء الرطب.' },
+      { id: 48, name: 'بامبو محظوظ', latin: 'Dracaena sanderiana', category: 'داخلية', light: 'ضوء ضعيف إلى متوسط', difficulty: 'سهل', watering: 'حافظ على رطوبة خفيفة', soil: 'ماء مُبدل أو تربة خفيفة', temperature: '18–28°C', fertilizer: 'خفيف جدًا', humidity: 'متوسطة', petSafe: false, notes: 'ينمو بالماء أو التربة؛ بدّل الماء دوريًا.' }
+    ];
+
+    const plantsGrid = $('#plantsGrid');
+    const emptyState = $('#emptyState');
+    const searchInput = $('#plantSearch');
+    const chips = $$('.chip');
+
+    function renderPlants() {
+      // Render once with stable IDs
+      plantsGrid.innerHTML = '';
+      for (const p of plants) {
+        const petText = p.petSafe ? 'آمن للحيوانات' : 'غير آمن للحيوانات';
+        const petColor = p.petSafe ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-200 text-amber-900';
+        const card = document.createElement('article');
+        card.id = 'plant-' + p.id;
+        card.dataset.category = p.category;
+        card.className = 'rounded-2xl bg-emerald-50/95 p-5 shadow hover:shadow-lg transition';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-200 grid place-items-center text-emerald-800">
+                <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M4 14c0 3 2 6 6 6 7 0 10-7 10-14-7 0-14 3-14 10z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-emerald-900 leading-tight">${p.name}</h4>
+                <div class="text-emerald-700/90 text-xs italic">${p.latin || ''}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900 text-xs">${p.difficulty}</span>
+              <span class="px-2.5 py-1 rounded-full ${petColor} text-xs">${petText}</span>
+            </div>
+          </div>
+          <div class="mt-3 text-emerald-800/90 text-sm grid grid-cols-2 gap-2">
+            <div><span class="font-semibold">الفئة:</span> ${p.category}</div>
+            <div><span class="font-semibold">الضوء:</span> ${p.light}</div>
+          </div>
+          <button class="more-btn mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition">
+            تعرّف أكثر
+            <svg viewBox="0 0 24 24" class="w-5 h-5 transition-transform" fill="currentColor"><path d="M12 16l-6-6h12z"/></svg>
+          </button>
+          <div class="more-content hidden mt-4 p-4 rounded-xl bg-white/90 border border-emerald-200 text-emerald-900">
+            <div class="grid sm:grid-cols-2 gap-3 text-sm">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                <div class="font-semibold text-emerald-900 mb-1">الري</div>
+                <div class="text-emerald-800/90">${p.watering}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                <div class="font-semibold text-emerald-900 mb-1">التربة</div>
+                <div class="text-emerald-800/90">${p.soil}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                <div class="font-semibold text-emerald-900 mb-1">الحرارة المثلى</div>
+                <div class="text-emerald-800/90">${p.temperature}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                <div class="font-semibold text-emerald-900 mb-1">التسميد</div>
+                <div class="text-emerald-800/90">${p.fertilizer}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                <div class="font-semibold text-emerald-900 mb-1">الرطوبة</div>
+                <div class="text-emerald-800/90">${p.humidity}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                <div class="font-semibold text-emerald-900 mb-1">ملاحظات</div>
+                <div class="text-emerald-800/90">${p.notes}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        plantsGrid.appendChild(card);
+      }
+      // Attach listeners once
+      $$('.more-btn', plantsGrid).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('article');
+          const content = $('.more-content', card);
+          content.classList.toggle('hidden');
+          btn.querySelector('svg')?.classList.toggle('rotate-180');
+        });
+      });
+    }
+
+    function activeCategory() {
+      const active = chips.find(c => c.classList.contains('active'));
+      return active ? active.textContent.trim() : 'الكل';
+    }
+
+    function updateFilters() {
+      const term = (searchInput.value || '').trim().toLowerCase();
+      const cat = activeCategory();
+      let visible = 0;
+      for (const p of plants) {
+        const el = $('#plant-' + p.id);
+        const matchText = p.name.toLowerCase().includes(term);
+        const matchCat = cat === 'الكل' ? true : p.category === cat;
+        const show = matchText && matchCat;
+        // Selective show/hide without rebuilding
+        if (show) {
+          el.classList.remove('hidden');
+          visible++;
+        } else {
+          el.classList.add('hidden');
+        }
+      }
+      emptyState.classList.toggle('hidden', visible !== 0);
+    }
+
+    function initLibrary() {
+      renderPlants();
+      updateFilters();
+      searchInput.addEventListener('input', updateFilters);
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('active','bg-emerald-600','text-white'));
+          chips.forEach(c => c.classList.add('bg-emerald-100/80','text-emerald-900'));
+          chip.classList.add('active','bg-emerald-600','text-white');
+          chip.classList.remove('bg-emerald-100/80','text-emerald-900');
+          updateFilters();
+        });
+      });
+    }
+
+    // Glossary terms
+    const terms = [
+      { id: 1, term: 'تصريف', def: 'قدرة التربة على تمرير الماء دون تجمع.' },
+      { id: 2, term: 'تحمّل الجفاف', def: 'قدرة النبات على العيش بفترات قليلة الماء.' },
+      { id: 3, term: 'ضوء غير مباشر', def: 'ضوء ساطع يصل للنبتة دون أشعة مباشرة.' },
+      { id: 4, term: 'تدوير الأصيص', def: 'تحريك الأصيص دوريًا لضمان نمو متوازن.' },
+      { id: 5, term: 'تقليم', def: 'إزالة أجزاء لتحسين الشكل والصحة.' }
+    ];
+
+    function renderTerms(list = terms) {
+      const wrap = document.getElementById('termsList');
+      const empty = document.getElementById('noTerms');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      list.forEach(t => {
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl bg-emerald-50/95 p-5 shadow hover:shadow-lg transition';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <h4 class="font-bold text-emerald-900">${t.term}</h4>
+          </div>
+          <p class="mt-2 text-emerald-800/90 text-sm">${t.def}</p>
+        `;
+        wrap.appendChild(card);
+      });
+      empty.classList.toggle('hidden', list.length !== 0);
+    }
+
+    function initGlossary() {
+      const input = document.getElementById('termSearch');
+      const reset = document.getElementById('resetGlossary');
+      renderTerms();
+      input?.addEventListener('input', () => {
+        const q = (input.value || '').trim().toLowerCase();
+        const filtered = terms.filter(t => t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q));
+        renderTerms(filtered);
+      });
+      reset?.addEventListener('click', () => {
+        input.value = '';
+        renderTerms();
+      });
+    }
+
+    // Events
+    const events = [
+      { id: 1, title: 'ورشة تكاثر النباتات', date: '2025-10-05', time: '18:00', location: 'عن بعد', notes: 'أحضر مقصًا معقّمًا وبعض العقل.' },
+      { id: 2, title: 'جولة حديقة المدينة', date: '2025-10-12', time: '09:30', location: 'حديقة الورد', notes: 'قبعة وشرب ماء.' },
+      { id: 3, title: 'جلسة أسئلة مباشرة', date: '2025-10-20', time: '20:00', location: 'عن بعد', notes: 'أسئلتك جاهزة!' }
+    ];
+
+    function renderEvents() {
+      const wrap = $('#eventsList');
+      wrap.innerHTML = '';
+      for (const e of events) {
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl bg-emerald-50/95 p-5 shadow hover:shadow-lg transition flex flex-col';
+        const dateObj = new Date(e.date + 'T' + e.time);
+        const dateStr = dateObj.toLocaleDateString('ar', { year: 'numeric', month: 'long', day: 'numeric' });
+        const timeStr = dateObj.toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <h4 class="font-bold text-emerald-900">${e.title}</h4>
+            <span class="px-3 py-1 rounded-full bg-[#a18b72] text-white text-xs">${e.location}</span>
+          </div>
+          <div class="mt-3 text-emerald-800/90 text-sm">
+            <div><span class="font-semibold">التاريخ:</span> ${dateStr}</div>
+            <div><span class="font-semibold">الوقت:</span> ${timeStr}</div>
+            <div><span class="font-semibold">ملاحظات:</span> ${e.notes}</div>
+          </div>
+          <div class="mt-4 flex items-center gap-2">
+            <button data-join="${e.id}" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition">انضم</button>
+            <button data-copy="${e.id}" class="px-4 py-2 rounded-xl bg-white text-emerald-900 font-semibold border border-emerald-200 hover:bg-emerald-100 transition">تذكير</button>
+          </div>
+        `;
+        wrap.appendChild(card);
+      }
+
+      $$('[data-join]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = +btn.getAttribute('data-join');
+          const ev = events.find(x => x.id === id);
+          openJoinModal(ev);
+        });
+      });
+
+      $$('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = +btn.getAttribute('data-copy');
+          const ev = events.find(x => x.id === id);
+          const text = `فعالية: ${ev.title}\nتاريخ: ${ev.date} ${ev.time}\nالمكان: ${ev.location}\nملاحظات: ${ev.notes}`;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('تم نسخ تفاصيل التذكير!');
+          } catch {
+            showToast('لم نتمكن من النسخ. يمكنك نسخه يدويًا.');
+          }
+        });
+      });
+    }
+
+    // Join Modal
+    const joinModal = $('#joinModal');
+    const closeModalBtn = $('#closeModal');
+    const joinForm = $('#joinForm');
+    const joinSuccess = $('#joinSuccess');
+    const selectedEvent = $('#selectedEvent');
+
+    function openJoinModal(eventData) {
+      joinModal.classList.remove('hidden');
+      joinSuccess.classList.add('hidden');
+      joinForm.reset();
+      selectedEvent.classList.toggle('hidden', !eventData);
+      if (eventData) {
+        selectedEvent.textContent = `أنت على وشك الانضمام إلى: ${eventData.title} (${eventData.date} ${eventData.time})`;
+      }
+    }
+    function closeJoinModal() {
+      joinModal.classList.add('hidden');
+    }
+    closeModalBtn?.addEventListener('click', closeJoinModal);
+    joinModal?.addEventListener('click', (e) => {
+      if (e.target === joinModal) closeJoinModal();
+    });
+
+    joinForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Simulate success
+      joinSuccess.classList.remove('hidden');
+      showToast('طلبك قُدم بنجاح!');
+      setTimeout(closeJoinModal, 1400);
+    });
+
+    // Contact form
+    const contactForm = $('#contactForm');
+    const contactSuccess = $('#contactSuccess');
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      contactSuccess.classList.remove('hidden');
+      showToast('تم إرسال رسالتك، شكرًا لك!');
+      contactForm.reset();
+    });
+
+    // Copy email
+    $('#copyEmail')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('alkwyn25@gmail.com');
+        showToast('تم نسخ البريد!');
+      } catch {
+        showToast('لم نتمكن من النسخ الآن.');
+      }
+    });
+
+    // Toast
+    const toast = $('#toast');
+    const toastMsg = $('#toastMsg');
+    let toastTimer;
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Init
+    initRouter();
+    initLibrary();
+    initGlossary();
+    renderEvents();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'982233bb50acee78',t:'MTc1ODM4MDUyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
